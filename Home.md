@@ -13,6 +13,58 @@
 
 `SELECT * FROM <table> LIMIT <number>`
 
+#### `IN`
+`SELECT ProductID, UnitPrice, SupplierID FROM Products WHERE SupplierID IN (9, 10, 11);`
+* Executes faster than `OR`
+* Order doesn't matter with `IN`
+* Can contain another `SELECT`
+
+#### `OR`
+`SELECT ProductName, UnitPrice, SupplierID FROM Products WHERE ProductName = 'Tofu' OR 'Konbu';`
+`SELECT ProductName, UnitPrice, SupplierID FROM Products WHERE ProductName = 'Tofu' OR 'Konbu' AND UnitPrice > 15;`
+* Can be used with `AND`
+* `AND` is processed before `OR`
+* Use () to control order
+
+#### `ORDER BY`
+* Takes one or more column names
+* Add comma after each column name
+* Can sort by a column not retrieved
+* Must always be last clause of `SELECT` statement
+
+#### `AS`
+`SELECT ProductID, UnitPrice * UnitsOnOrder AS Total_Order_Cost FROM Products`
+* Creates new column
+
+#### Aggregate Functions
+`SELECT COUNT (CustomerID) AS total_customers FROM Customers`
+`SELECT MAX(UnitPrice) AS max_prod_price FROM Products`
+**Using DISTINCT on aggregate functions** 
+`SELECT COUNT(DISTINCT CustomerID) FROM Customers`
+CanNOT use DISTINCT on COUNT(*)
+
+#### Wildcards `%`
+`%Pizza` Grabs anything ending with word pizza
+
+`Pizza%` Grabs anything after the word pizza
+
+`%Pizza%` Grabs anything before and after the word pizza
+
+`t%@gmail.com` Grabs anything that starts with t and ends with @gmail.com
+
+* Can only be used with strings
+* Cannot be used for non-text datatypes
+* Search pattern made from literal text
+* Uses `LIKE` as an operator(technically a predicate)
+* Will not match NULLS
+
+#### `GROUP BY`
+`SELECT customerID, COUNT (*) AS orders FROM GROUP BY CustomerID HAVING COUNT (*) >= 2;`
+* WHERE filters before data is grouped
+* HAVING filters after data is grouped
+* Rows eliminated by WHERE will not be included in the group
+* Does not sort groups
+
 #### Snowflake vs. Star Schemas
 Snowflake Schema
 > * In data warehouses. As the warehouse is Data Central for the company, we could save lot of space this way.
