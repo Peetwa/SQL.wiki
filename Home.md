@@ -12,3 +12,16 @@
 `SELECT * FROM <table>`
 
 `SELECT * FROM <table> LIMIT <number>`
+
+#### Snowflake vs. Star Schemas
+Snowflake Schema
+> * In data warehouses. As the warehouse is Data Central for the company, we could save lot of space this way.
+> * When dimension tables require a significant amount of storage space. In most cases, the fact tables will be the ones that take most of the space
+
+Star Schema
+
+> * In data marts. Data marts are subsets of data taken out of the central data warehouse. They are usually created for different departments and don’t even contain all the history data. In this setting, saving storage space is not a priority.
+
+
+## Data Modeling
+![](http://www.agiledata.org/images/dm101NotationSummary.gif)
