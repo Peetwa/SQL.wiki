@@ -64,6 +64,9 @@ CanNOT use DISTINCT on COUNT(*)
 * HAVING filters after data is grouped
 * Rows eliminated by WHERE will not be included in the group
 * Does not sort groups
+#### Order of Occurence
+![](https://learnsql.com/blog/sql-order-of-operations/1.png)
+
 
 #### Snowflake vs. Star Schemas
 Snowflake Schema
