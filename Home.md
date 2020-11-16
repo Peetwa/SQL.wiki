@@ -24,5 +24,7 @@ Star Schema
 
 ## SQL Cheat Sheet
 ![](https://cdn.sqltutorial.org/wp-content/uploads/2016/04/SQL-Cheet-Sheet-1.png)
+![](https://cdn.sqltutorial.org/wp-content/uploads/2016/04/SQL-Cheat-Sheet-2.png)
+![](https://cdn.sqltutorial.org/wp-content/uploads/2016/04/SQL-Cheat-Sheet-3.png)
 ## Data Modeling Cheat Sheet
 ![](http://www.agiledata.org/images/dm101NotationSummary.gif)
