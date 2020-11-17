@@ -7,11 +7,9 @@
 * Primary Key is not Nullable
 
 #### `SELECT`
-`SELECT <column> FROM <table>`
-
-`SELECT * FROM <table>`
-
-`SELECT * FROM <table> LIMIT <number>`
+```SELECT <column> FROM <table>
+SELECT * FROM <table>`
+SELECT * FROM <table> LIMIT <number>```
 
 #### `IN`
 `SELECT ProductID, UnitPrice, SupplierID FROM Products WHERE SupplierID IN (9, 10, 11);`
@@ -67,7 +65,14 @@ CanNOT use DISTINCT on COUNT(*)
 #### Order of Occurence
 ![](https://learnsql.com/blog/sql-order-of-operations/1.png)
 
-
+#### Joins
+![](https://4.bp.blogspot.com/-_HsHikmChBI/VmQGJjLKgyI/AAAAAAAAEPw/JaLnV0bsbEo/s1600/sql%2Bjoins%2Bguide%2Band%2Bsyntax.jpg)
+##### Self Join 
+```
+SELECT a.column_name, b.column_name...
+FROM table1 a, table1 b
+WHERE a.common_field = b.common_field;
+```
 #### Snowflake vs. Star Schemas
 Snowflake Schema
 > * In data warehouses. As the warehouse is Data Central for the company, we could save lot of space this way.
