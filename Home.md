@@ -7,9 +7,11 @@
 * Primary Key is not Nullable
 
 #### `SELECT`
-```SELECT <column> FROM <table>
+```
+SELECT <column> FROM <table>
 SELECT * FROM <table>`
-SELECT * FROM <table> LIMIT <number>```
+SELECT * FROM <table> LIMIT <number>
+```
 
 #### `IN`
 `SELECT ProductID, UnitPrice, SupplierID FROM Products WHERE SupplierID IN (9, 10, 11);`
@@ -18,8 +20,14 @@ SELECT * FROM <table> LIMIT <number>```
 * Can contain another `SELECT`
 
 #### `OR`
-`SELECT ProductName, UnitPrice, SupplierID FROM Products WHERE ProductName = 'Tofu' OR 'Konbu';`
-`SELECT ProductName, UnitPrice, SupplierID FROM Products WHERE ProductName = 'Tofu' OR 'Konbu' AND UnitPrice > 15;`
+```SELECT ProductName, UnitPrice, SupplierID
+FROM Products 
+WHERE ProductName = 'Tofu' OR 'Konbu';
+```
+```SELECT ProductName, UnitPrice, SupplierID 
+FROM Products 
+WHERE ProductName = 'Tofu' OR 'Konbu' AND UnitPrice > 15;
+```
 * Can be used with `AND`
 * `AND` is processed before `OR`
 * Use () to control order
@@ -35,10 +43,14 @@ SELECT * FROM <table> LIMIT <number>```
 * Creates new column
 
 #### Aggregate Functions
-`SELECT COUNT (CustomerID) AS total_customers FROM Customers`
-`SELECT MAX(UnitPrice) AS max_prod_price FROM Products`
+```
+SELECT COUNT (CustomerID) AS total_customers FROM Customers
+SELECT MAX(UnitPrice) AS max_prod_price FROM Products
+```
 **Using DISTINCT on aggregate functions** 
+
 `SELECT COUNT(DISTINCT CustomerID) FROM Customers`
+
 CanNOT use DISTINCT on COUNT(*)
 
 #### Wildcards `%`
@@ -73,6 +85,11 @@ SELECT a.column_name, b.column_name...
 FROM table1 a, table1 b
 WHERE a.common_field = b.common_field;
 ```
+
+#### Case Statements
+
+
+
 #### Snowflake vs. Star Schemas
 Snowflake Schema
 > * In data warehouses. As the warehouse is Data Central for the company, we could save lot of space this way.
